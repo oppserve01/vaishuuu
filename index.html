@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>For Vaishu — A story only we know</title>
+  <meta name="description" content="A personal message, written from the heart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep-night: #0d0a1a;
+      --midnight: #120e24;
+      --plum: #1e1232;
+      --grape: #2d1b5a;
+      --soft-purple: #8b5cf6;
+      --lavender: #c4b5fd;
+      --blush: #f9a8d4;
+      --rose: #e879a0;
+      --sunset: #fb923c;
+      --warm-gold: #fbbf24;
+      --dawn: #fde68a;
+      --muted: rgba(196,181,253,0.6);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep-night);
+      color: #e2d9f3;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── CANVAS STARFIELD ── */
+    #starfield {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── FLOATING PARTICLES ── */
+    .particle-field {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float-particle linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes float-particle {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── MAIN WRAPPER ── */
+    main { position: relative; z-index: 2; }
+
+    /* ── SECTION BASE ── */
+    section {
+      min-height: 100svh;
+      padding: 80px 28px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.delay-1 { transition-delay: 0.15s; }
+    .reveal.delay-2 { transition-delay: 0.3s; }
+    .reveal.delay-3 { transition-delay: 0.45s; }
+    .reveal.delay-4 { transition-delay: 0.6s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── TYPOGRAPHY ── */
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .overline {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      opacity: 0.7;
+      margin-bottom: 18px;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: clamp(2rem, 8vw, 3rem); }
+    h2 { font-size: clamp(1.7rem, 6.5vw, 2.4rem); }
+
+    .italic { font-style: italic; }
+
+    p {
+      font-size: clamp(0.93rem, 3.5vw, 1.05rem);
+      color: rgba(226,217,243,0.82);
+      margin-top: 20px;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, var(--soft-purple), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--lavender), transparent);
+      margin: 28px 0;
+    }
+
+    /* ── SECTION GRADIENTS ── */
+    #hero {
+      background: radial-gradient(ellipse at 40% 30%, rgba(45,27,90,0.9) 0%, transparent 70%),
+                  radial-gradient(ellipse at 80% 80%, rgba(139,92,246,0.12) 0%, transparent 60%),
+                  var(--deep-night);
+      min-height: 100svh;
+      justify-content: flex-end;
+      padding-bottom: 80px;
+    }
+
+    #how-we-met {
+      background: radial-gradient(ellipse at 20% 50%, rgba(30,18,50,1) 0%, var(--deep-night) 80%);
+    }
+
+    #early-days {
+      background: radial-gradient(ellipse at 70% 40%, rgba(139,92,246,0.08) 0%, var(--deep-night) 70%);
+    }
+
+    #distance {
+      background: linear-gradient(170deg, var(--deep-night) 0%, rgba(30,18,50,0.95) 50%, var(--deep-night) 100%);
+    }
+
+    #misunderstandings {
+      background: radial-gradient(ellipse at 50% 30%, rgba(232,121,160,0.07) 0%, var(--deep-night) 70%);
+    }
+
+    #appreciate {
+      background: radial-gradient(ellipse at 30% 60%, rgba(251,146,60,0.06) 0%, var(--deep-night) 70%);
+    }
+
+    #wishes {
+      background: radial-gradient(ellipse at 60% 70%, rgba(139,92,246,0.08) 0%, var(--deep-night) 70%);
+    }
+
+    #ending {
+      background: radial-gradient(ellipse at 50% 40%, rgba(45,27,90,0.8) 0%, var(--deep-night) 70%);
+      text-align: center;
+      align-items: center;
+    }
+
+    /* ── HERO ── */
+    .hero-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.6rem, 7vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.3;
+      color: #f3eeff;
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.5rem, 18vw, 7rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      background: linear-gradient(135deg, #c4b5fd 0%, #e879a0 50%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.45;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--lavender), transparent);
+      animation: scroll-drop 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-drop {
+      0%, 100% { transform: scaleY(0.3); transform-origin: top; opacity: 0.3; }
+      50%       { transform: scaleY(1);   transform-origin: top; opacity: 1; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.35; }
+      50%       { opacity: 0.65; }
+    }
+
+    /* ── FLOATING HEARTS (hero) ── */
+    .heart-float {
+      position: absolute;
+      font-size: 1rem;
+      animation: heart-rise linear infinite;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes heart-rise {
+      0%   { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
+      15%  { opacity: 0.5; }
+      80%  { opacity: 0.3; }
+      100% { transform: translateY(-120vh) scale(0.8) rotate(15deg); opacity: 0; }
+    }
+
+    /* ── MAP / DISTANCE ── */
+    .distance-map {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 40px auto;
+      height: 140px;
+    }
+
+    .city-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--soft-purple);
+      box-shadow: 0 0 14px var(--soft-purple), 0 0 28px rgba(139,92,246,0.4);
+    }
+
+    .city-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      position: absolute;
+    }
+
+    .dot-patna  { bottom: 20px; right: 30px; }
+    .dot-hajipur{ top: 20px;    left: 30px; }
+
+    .label-patna  { bottom: 36px; right: 14px; }
+    .label-hajipur{ top: 36px;   left: 14px; }
+
+    .distance-svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    .connect-path {
+      fill: none;
+      stroke: url(#lineGrad);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 5;
+      animation: dash-flow 3s linear infinite;
+    }
+
+    @keyframes dash-flow {
+      from { stroke-dashoffset: 40; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .km-badge {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--lavender);
+      letter-spacing: 0.05em;
+    }
+
+    .km-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(196,181,253,0.1);
+      border-radius: 16px;
+      padding: 20px 22px;
+      backdrop-filter: blur(4px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.4s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--soft-purple), var(--rose));
+    }
+
+    .card:active { transform: scale(0.97); }
+
+    .card-icon {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      margin-top: 0;
+      color: rgba(226,217,243,0.85);
+    }
+
+    /* ── WISHES LIST ── */
+    .wish-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(196,181,253,0.07);
+    }
+
+    .wish-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: rgba(196,181,253,0.2);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 32px;
+    }
+
+    .wish-text {
+      font-size: 0.93rem;
+      color: rgba(226,217,243,0.8);
+      padding-top: 4px;
+    }
+
+    /* ── ENDING ── */
+    .glow-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #f3eeff;
+      text-shadow: 0 0 40px rgba(196,181,253,0.4),
+                   0 0 80px rgba(139,92,246,0.2);
+      line-height: 1.35;
+      margin: 40px 0 20px;
+    }
+
+    .glow-message span {
+      animation: text-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes text-glow {
+      0%, 100% { text-shadow: 0 0 30px rgba(196,181,253,0.3); }
+      50%       { text-shadow: 0 0 60px rgba(232,121,160,0.5), 0 0 100px rgba(139,92,246,0.3); }
+    }
+
+    /* ── TAP BUTTON ── */
+    .tap-btn {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 16px 32px;
+      background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(196,181,253,0.3);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      color: var(--lavender);
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tap-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(232,121,160,0.2));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .tap-btn:active::before { opacity: 1; }
+
+    .tap-btn-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: 52px;
+      background: linear-gradient(135deg, var(--soft-purple), var(--rose));
+      z-index: -1;
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity 0.4s;
+    }
+
+    .tap-btn:hover .tap-btn-glow,
+    .tap-btn:focus .tap-btn-glow { opacity: 0.5; }
+
+    /* ── HEART BURST OVERLAY ── */
+    #heartBurst {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      display: none;
+    }
+
+    #heartBurst.active { display: block; }
+
+    .burst-heart {
+      position: absolute;
+      font-size: 1.4rem;
+      animation: burst-rise 2.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes burst-rise {
+      0%   { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 0.7; }
+      100% { transform: translateY(-80vh) scale(1.5) rotate(20deg); opacity: 0; }
+    }
+
+    #finalMsg {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(13,10,26,0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      backdrop-filter: blur(12px);
+    }
+
+    #finalMsg.active { display: flex; }
+
+    #finalMsg .final-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 7vw, 2.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #f3eeff;
+      line-height: 1.35;
+      animation: fade-in-up 1.2s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    #finalMsg .close-hint {
+      margin-top: 40px;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fade-in-up 1.2s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+      cursor: pointer;
+    }
+
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION ACCENT LINES ── */
+    .section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 300;
+      position: absolute;
+      top: 30px;
+      right: 20px;
+      color: rgba(196,181,253,0.05);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .pull-quote {
+      border-left: 2px solid rgba(139,92,246,0.4);
+      padding-left: 20px;
+      margin: 28px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+      color: var(--lavender);
+      line-height: 1.5;
+    }
+
+    /* ── AMBIENT CIRCLES ── */
+    .ambient {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(60px);
+      opacity: 0.06;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ── STARFIELD CANVAS ── -->
+<canvas id="starfield"></canvas>
+
+<!-- ── FLOATING PARTICLES ── -->
+<div class="particle-field" id="particles"></div>
+
+<!-- ── HEART BURST OVERLAY ── -->
+<div id="heartBurst"></div>
+
+<!-- ── FINAL MESSAGE OVERLAY ── -->
+<div id="finalMsg">
+  <div class="final-text">Then maybe our story<br/>isn't finished yet.</div>
+  <div class="close-hint" onclick="closeFinal()">tap anywhere to go back</div>
+</div>
+
+<main>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section id="hero">
+    <div class="ambient" style="width:300px;height:300px;background:var(--soft-purple);top:-60px;left:-80px;"></div>
+    <div class="ambient" style="width:200px;height:200px;background:var(--rose);bottom:60px;right:-40px;"></div>
+
+    <div class="reveal visible" style="transition-delay:0.4s;">
+      <p class="overline">for you, always</p>
+      <div class="hero-name">Vaishu</div>
+    </div>
+
+    <div class="reveal visible" style="transition-delay:0.8s;">
+      <p class="hero-quote serif italic">
+        "Sometimes two people meet in the most<br/>
+        unexpected way &mdash; and somehow it still<br/>
+        feels like destiny."
+      </p>
+    </div>
+
+    <div class="reveal visible" style="transition-delay:1.2s;">
+      <div class="divider"></div>
+      <p style="font-size:0.9rem; color:rgba(196,181,253,0.6);">
+        It started with a Snapchat notification. Neither of us planned it. 
+        Neither of us expected anything. 
+        But conversations happened, and something quiet and real started growing between us.
+      </p>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ HOW WE MET ═══════════ -->
+  <section id="how-we-met">
+    <div class="section-number">01</div>
+    <div class="ambient" style="width:250px;height:250px;background:var(--grape);top:40px;right:-60px;"></div>
+
+    <div class="reveal">
+      <p class="overline">chapter one</p>
+      <h2 class="highlight">How it all began</h2>
+    </div>
+
+    <div class="divider reveal delay-1"></div>
+
+    <div class="reveal delay-1">
+      <p>
+        It wasn't a grand romantic moment. It was just Snapchat — the most casual, almost accidental way two people 
+        can find each other. 
+        You were in Patna, I was in Hajipur. Different cities, different lives, no mutual reason to ever talk.
+      </p>
+
+      <p>
+        But we did. And those first messages — there was something there. 
+        Not the forced kind of getting-to-know-you conversation, but something that felt easy. 
+        Like neither of us was performing, we were just being ourselves.
+      </p>
+
+      <div class="pull-quote reveal delay-2">
+        "You didn't know me. I didn't know you. And yet somehow, talking to you felt
+        like picking up a conversation we'd left somewhere before."
+      </div>
+
+      <p>
+        The connection wasn't built in a day. It built itself — slowly, naturally, 
+        the way good things usually do. One reply at a time. 
+        One honest moment at a time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ EARLY DAYS ═══════════ -->
+  <section id="early-days">
+    <div class="section-number">02</div>
+    <div class="ambient" style="width:220px;height:220px;background:var(--rose);opacity:0.04;bottom:50px;left:-60px;"></div>
+
+    <div class="reveal">
+      <p class="overline">chapter two</p>
+      <h2>The early days<br/><span class="highlight italic serif">of us</span></h2>
+    </div>
+
+    <div class="divider reveal delay-1"></div>
+
+    <div class="reveal delay-1">
+      <p>
+        Remember when conversations started lasting longer than they were supposed to?  
+        When what was supposed to be a quick message turned into two hours of talking 
+        about absolutely everything and nothing?
+      </p>
+
+      <p>
+        Late nights. Screens glowing in dark rooms. Sharing things you usually 
+        wouldn't bother sharing with someone you barely know — 
+        because somehow it didn't feel that way. It never felt like we barely knew each other.
+      </p>
+
+      <p>
+        The small things — you telling me something random about your day, 
+        me laughing at something that probably wasn't even that funny — 
+        that's what I remember most. Those moments where the conversation wasn't about 
+        anything big, but it felt warm just the same.
+      </p>
+
+      <div class="pull-quote reveal delay-2">
+        "There's a specific kind of comfort in finding someone whose vibe just 
+        matches yours without either of you trying."
+      </div>
+
+      <p>
+        That's what those early days felt like. Comfortable. Real. 
+        Like I'd found someone who didn't need everything to be explained — 
+        you just got it. You got me.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ DISTANCE ═══════════ -->
+  <section id="distance">
+    <div class="section-number">03</div>
+
+    <div class="reveal">
+      <p class="overline">chapter three</p>
+      <h2>The distance<br/><span class="highlight italic serif">between us</span></h2>
+    </div>
+
+    <div class="divider reveal delay-1"></div>
+
+    <!-- MAP -->
+    <div class="distance-map reveal delay-2">
+      <svg class="distance-svg" viewBox="0 0 320 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#e879a0"/>
+          </linearGradient>
+        </defs>
+        <!-- curved dashed path from hajipur (top-left ~60,30) to patna (bottom-right ~260,110) -->
+        <path class="connect-path" d="M 60,30 Q 160,90 260,110"/>
+
+        <!-- Hajipur dot glow -->
+        <circle cx="60" cy="30" r="5" fill="#8b5cf6" opacity="0.4"/>
+        <circle cx="60" cy="30" r="3" fill="#8b5cf6">
+          <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Patna dot glow -->
+        <circle cx="260" cy="110" r="5" fill="#e879a0" opacity="0.4"/>
+        <circle cx="260" cy="110" r="3" fill="#e879a0">
+          <animate attributeName="r" values="3;6;3" dur="2.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+
+        <text x="20" y="22" font-size="9" fill="rgba(196,181,253,0.7)" font-family="inherit" letter-spacing="1">HAJIPUR</text>
+        <text x="210" y="132" font-size="9" fill="rgba(248,168,212,0.7)" font-family="inherit" letter-spacing="1">PATNA</text>
+      </svg>
+    </div>
+
+    <div class="reveal delay-2" style="text-align:center; margin-top: -20px;">
+      <div class="km-badge">~ 25 km</div>
+      <div class="km-sub">close enough to matter, far enough to hurt sometimes</div>
+    </div>
+
+    <div class="reveal delay-3">
+      <p style="margin-top:32px;">
+        Hajipur and Patna are practically neighbours. On a map, it looks like nothing. 
+        Twenty-five kilometres. But distance isn't really about kilometres. 
+        It's about the small moments you can't share in person — 
+        the conversations that happen over a screen when they should be happening face to face.
+      </p>
+
+      <p>
+        Distance doesn't erase what's real. It just makes things harder than they should be. 
+        And sometimes harder turns into misunderstanding, and misunderstanding turns into silence. 
+        Not because feelings changed — 
+        but because feelings are difficult when you can't see each other's eyes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ MISUNDERSTANDINGS ═══════════ -->
+  <section id="misunderstandings">
+    <div class="section-number">04</div>
+    <div class="ambient" style="width:200px;height:200px;background:var(--rose);opacity:0.03;top:60px;right:-40px;"></div>
+
+    <div class="reveal">
+      <p class="overline">chapter four</p>
+      <h2>Misunderstandings<br/><span class="italic serif" style="font-size:0.9em;color:var(--muted);">and the space they leave</span></h2>
+    </div>
+
+    <div class="divider reveal delay-1"></div>
+
+    <div class="reveal delay-1">
+      <p>
+        Here's the honest thing: misunderstandings happened. 
+        Words that were meant one way landed differently. 
+        Silences that filled up with assumptions that weren't true.
+      </p>
+
+      <p>
+        And I don't think either of us wanted that. I don't think you were trying 
+        to make things difficult, and I wasn't either. 
+        But that's the thing about feelings — they make you sensitive to things 
+        you wouldn't normally overthink.
+      </p>
+
+      <div class="pull-quote reveal delay-2">
+        "Most misunderstandings don't come from bad intentions. 
+        They come from two people caring, and neither knowing how to say it right."
+      </div>
+
+      <p>
+        I've thought about the moments where things went sideways between us. 
+        I'm not going to pretend I handled everything perfectly. 
+        I didn't. And I think that's worth saying, not as an excuse, 
+        but because I actually mean it.
+      </p>
+
+      <p>
+        There's a difficult phase we've been in. 
+        Things have felt heavy. Confusing. 
+        But a phase is a phase — it's not the whole story.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ APPRECIATE ═══════════ -->
+  <section id="appreciate">
+    <div class="section-number">05</div>
+
+    <div class="reveal">
+      <p class="overline">chapter five</p>
+      <h2>What I still<br/><span class="highlight">appreciate about you</span></h2>
+    </div>
+
+    <div class="divider reveal delay-1"></div>
+
+    <p class="reveal delay-1">
+      Regardless of where things stand, these haven't changed —
+    </p>
+
+    <div class="cards-grid">
+      <div class="card reveal delay-1">
+        <span class="card-icon">🌙</span>
+        <p>The way you talk. You have this quality where you say things that 
+        actually make sense — not just filler, real things. Talking to you never felt empty.</p>
+      </div>
+
+      <div class="card reveal delay-2">
+        <span class="card-icon">⚡</span>
+        <p>Your energy. Even through a screen, you brought something warm into conversations. 
+        Your vibe is genuinely different from most people's.</p>
+      </div>
+
+      <div class="card reveal delay-2">
+        <span class="card-icon">✨</span>
+        <p>The little moments of honesty. When you said what you actually felt 
+        instead of what sounded good. That mattered a lot.</p>
+      </div>
+
+      <div class="card reveal delay-3">
+        <span class="card-icon">🌸</span>
+        <p>How you made ordinary days feel like they had something to look forward to. 
+        Just knowing we'd talk was enough sometimes.</p>
+      </div>
+
+      <div class="card reveal delay-3">
+        <span class="card-icon">💫</span>
+        <p>The way you laughed. I don't even know how to describe it, 
+        but it made everything feel lighter. It still does, in memory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ WISHES ═══════════ -->
+  <section id="wishes">
+    <div class="section-number">06</div>
+    <div class="ambient" style="width:260px;height:260px;background:var(--sunset);opacity:0.03;bottom:80px;left:-60px;"></div>
+
+    <div class="reveal">
+      <p class="overline">chapter six</p>
+      <h2>What I wish<br/><span class="italic serif highlight">we could do right now</span></h2>
+    </div>
+
+    <div class="divider reveal delay-1"></div>
+
+    <p class="reveal delay-1" style="margin-bottom: 8px;">
+      Simple things. The kind that don't need much planning —
+    </p>
+
+    <div class="reveal delay-2">
+      <div class="wish-item">
+        <div class="wish-num">1</div>
+        <div class="wish-text">Just sit somewhere quiet together. No screens. No agendas. 
+        Just being in the same space without needing to say anything important.</div>
+      </div>
+
+      <div class="wish-item">
+        <div class="wish-num">2</div>
+        <div class="wish-text">Walk somewhere with no destination in mind — 
+        the kind of walk where you end up talking about things you forgot you cared about.</div>
+      </div>
+
+      <div class="wish-item">
+        <div class="wish-num">3</div>
+        <div class="wish-text">Laugh about something ridiculous that isn't even funny 
+        but becomes funny because we're both laughing at it.</div>
+      </div>
+
+      <div class="wish-item">
+        <div class="wish-num">4</div>
+        <div class="wish-text">Have one real conversation — not over messages, 
+        where words arrive late and context gets lost. Just talking, the way it was always easier.</div>
+      </div>
+
+      <div class="wish-item" style="border-bottom: none;">
+        <div class="wish-num">5</div>
+        <div class="wish-text">Share one evening sunset from Hajipur side. 
+        I always thought that's something we'd do someday.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ENDING ═══════════ -->
+  <section id="ending">
+    <div class="ambient" style="width:300px;height:300px;background:var(--soft-purple);top:-80px;left:50%;transform:translateX(-50%);"></div>
+
+    <div class="reveal">
+      <p class="overline">a quiet thought</p>
+    </div>
+
+    <div class="reveal delay-1">
+      <p style="color:rgba(226,217,243,0.7); max-width: 340px; text-align:center;">
+        Relationships don't break in one moment. They get strained, slowly, over many small ones. 
+        And they can come back together the same way — slowly, through honesty, 
+        through choosing to understand instead of assuming the worst.
+      </p>
+    </div>
+
+    <div class="reveal delay-2">
+      <p style="color:rgba(226,217,243,0.7); max-width: 340px; text-align:center; margin-top: 0;">
+        I'm not here asking for everything to be perfect again immediately. 
+        I'm just here, saying that what started between us felt real, 
+        and I haven't forgotten that. I hope you haven't either.
+      </p>
+    </div>
+
+    <div class="glow-message reveal delay-3">
+      <span>"Maybe we just needed a moment<br/>to understand each other again."</span>
+    </div>
+
+    <div class="reveal delay-4" style="margin-top: 20px;">
+      <button class="tap-btn" id="tapBtn" onclick="triggerHearts()">
+        <div class="tap-btn-glow"></div>
+        If you're still thinking about us, tap here&nbsp;🤍
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ── STARFIELD ──────────────────────────────────────────────────────
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+
+  const stars = Array.from({ length: 140 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.2 + 0.2,
+    speed: Math.random() * 0.0003 + 0.00005,
+    phase: Math.random() * Math.PI * 2,
+    alpha: Math.random() * 0.5 + 0.15,
+  }));
+
+  let t = 0;
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    t += 0.008;
+    stars.forEach(s => {
+      const pulse = s.alpha + Math.sin(t * 1.2 + s.phase) * 0.15;
+      ctx.beginPath();
+      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(196,181,253,${Math.max(0, pulse)})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+
+  window.addEventListener('resize', resize);
+
+  // ── FLOATING PARTICLES ──────────────────────────────────────────────
+  const pField = document.getElementById('particles');
+  const COLORS = ['rgba(139,92,246,0.7)', 'rgba(232,121,160,0.6)', 'rgba(251,146,60,0.5)', 'rgba(196,181,253,0.6)'];
+
+  function makeParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px;
+      height:${size}px;
+      left:${Math.random() * 100}%;
+      background:${COLORS[Math.floor(Math.random() * COLORS.length)]};
+      animation-duration:${Math.random() * 14 + 10}s;
+      animation-delay:${Math.random() * 8}s;
+    `;
+    pField.appendChild(p);
+  }
+
+  for (let i = 0; i < 28; i++) makeParticle();
+
+  // ── FLOATING HEARTS IN HERO ─────────────────────────────────────────
+  const heroEl = document.getElementById('hero');
+  const HEART_SYMBOLS = ['🤍', '💜', '🩷', '✨'];
+
+  function makeHeroHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+    h.style.cssText = `
+      left:${Math.random() * 90 + 5}%;
+      bottom:0;
+      animation-duration:${Math.random() * 10 + 10}s;
+      animation-delay:${Math.random() * 8}s;
+      font-size:${Math.random() * 0.8 + 0.6}rem;
+    `;
+    heroEl.appendChild(h);
+  }
+
+  for (let i = 0; i < 12; i++) makeHeroHeart();
+
+  // ── SCROLL REVEAL ───────────────────────────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── HEART BURST ─────────────────────────────────────────────────────
+  const burstEl  = document.getElementById('heartBurst');
+  const finalMsg = document.getElementById('finalMsg');
+  const BURST_HEARTS = ['💜', '🩷', '🤍', '✨', '💫', '🌸'];
+
+  function triggerHearts() {
+    burstEl.classList.add('active');
+    const count = 40;
+
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = BURST_HEARTS[Math.floor(Math.random() * BURST_HEARTS.length)];
+        h.style.cssText = `
+          left:${Math.random() * 100}%;
+          top:${60 + Math.random() * 30}%;
+          font-size:${Math.random() * 1.4 + 0.8}rem;
+          animation-duration:${Math.random() * 1.5 + 1.5}s;
+          animation-delay:${Math.random() * 0.6}s;
+        `;
+        burstEl.appendChild(h);
+        setTimeout(() => h.remove(), 3500);
+      }, i * 60);
+    }
+
+    setTimeout(() => {
+      burstEl.classList.remove('active');
+      finalMsg.classList.add('active');
+    }, 2400);
+  }
+
+  function closeFinal() {
+    finalMsg.classList.remove('active');
+  }
+
+  finalMsg.addEventListener('click', closeFinal);
+
+  // ── SUBTLE PARALLAX on hero ─────────────────────────────────────────
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const sy = window.scrollY;
+        heroEl.style.backgroundPositionY = `${sy * 0.3}px`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
